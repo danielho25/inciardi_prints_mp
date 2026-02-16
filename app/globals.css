@@ -1,0 +1,122 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Krona+One&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === Background + Text === */
+    --background: 58 16% 95%;
+    --foreground: 27 44% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 27 44% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 27 44% 16%;
+
+    /* === Brand Colors === */
+    --primary: 356 84% 45%;              /* RED (main brand) */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 205 61% 33%;            /* #205C84 steel blue */
+    --secondary-foreground: 0 0% 98%;
+
+    --accent: 196 67% 45%;               /* blue (previous primary) */
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 58 16% 90%;
+    --muted-foreground: 58 16% 35%;
+
+    --destructive: 356 84% 45%;          /* matches brand red */
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 58 16% 85%;
+    --input: 58 16% 85%;
+    --ring: 356 84% 45%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 162 96% 10%;           /* deep forest */
+    --foreground: 0 0% 98%;
+
+    --card: 162 96% 15%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 162 96% 15%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 356 84% 55%;              /* slightly brighter red for dark mode */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 205 61% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 196 67% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 27 30% 20%;
+    --muted-foreground: 58 10% 65%;
+
+    --destructive: 356 84% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 162 50% 25%;
+    --input: 162 50% 25%;
+    --ring: 356 84% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Outfit', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+  }
+  
+  .font-mono {
+    font-family: 'Space Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .card-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card-shine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: left 0.5s;
+  }
+  
+  .card-shine:hover::before {
+    left: 100%;
+  }
+  
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+}
